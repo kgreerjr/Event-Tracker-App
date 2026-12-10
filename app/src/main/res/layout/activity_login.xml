@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- login screen, handles returning users and first time users on one screen -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/grey_background"
+    tools:context=".LoginActivity">
+
+    <!-- blue header bar, same bar sits at the top of every screen in the app -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        style="@style/AppHeaderBar"
+        android:orientation="vertical"
+        android:paddingTop="48dp"
+        android:paddingBottom="36dp"
+        android:gravity="center_horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- app name, first thing the user sees when the app opens -->
+        <TextView
+            android:id="@+id/textAppTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login_title"
+            android:textColor="@color/white"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <!-- one line that tells the user what the app is for -->
+        <TextView
+            android:id="@+id/textTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/login_tagline"
+            android:textColor="@color/blue_pale"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- white panel that groups the two credential fields together -->
+    <LinearLayout
+        android:id="@+id/cardCredentials"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card"
+        android:padding="20dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/headerBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- username label and field, first stop in the focus order -->
+        <TextView
+            android:id="@+id/labelUsername"
+            style="@style/FieldLabel"
+            android:layout_width="match_parent"
+            android:text="@string/label_username" />
+
+        <EditText
+            android:id="@+id/editUsername"
+            style="@style/AppInputField"
+            android:layout_width="match_parent"
+            android:hint="@string/hint_username"
+            android:inputType="textPersonName"
+            android:autofillHints="username"
+            android:imeOptions="actionNext"
+            android:nextFocusForward="@+id/editPassword" />
+
+        <!-- password label and field, second stop in the focus order -->
+        <TextView
+            android:id="@+id/labelPassword"
+            style="@style/FieldLabel"
+            android:layout_width="match_parent"
+            android:layout_marginTop="18dp"
+            android:text="@string/label_password" />
+
+        <!-- inputType textPassword converts whatever is typed into dots -->
+        <EditText
+            android:id="@+id/editPassword"
+            style="@style/AppInputField"
+            android:layout_width="match_parent"
+            android:hint="@string/hint_password"
+            android:inputType="textPassword"
+            android:autofillHints="password"
+            android:imeOptions="actionDone" />
+    </LinearLayout>
+
+    <!-- primary action, sits directly under the fields the user just filled in -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonSignIn"
+        style="@style/PrimaryButton"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="24dp"
+        android:text="@string/button_sign_in"
+        app:layout_constraintTop_toBottomOf="@id/cardCredentials"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- outlined so a returning user's eye lands on Sign In first -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonCreateAccount"
+        style="@style/SecondaryButton"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/button_create_account"
+        app:layout_constraintTop_toBottomOf="@id/buttonSignIn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- tells a first time user which button to press so they are not guessing -->
+    <TextView
+        android:id="@+id/textFirstTime"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="@string/login_first_time"
+        android:textColor="@color/grey_medium"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/buttonCreateAccount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- error line, stays empty until the login logic is added in Project Three -->
+    <TextView
+        android:id="@+id/textLoginMessage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text=""
+        android:textColor="@color/delete_red"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/textFirstTime"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

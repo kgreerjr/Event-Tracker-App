@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">Event Tracker</string>
+
+    <!-- login screen -->
+    <string name="login_title">Event Tracker</string>
+    <string name="login_tagline">Keep every date and time in one place</string>
+    <string name="label_username">Username</string>
+    <string name="label_password">Password</string>
+    <string name="hint_username">Enter your username</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="button_sign_in">Sign In</string>
+    <string name="button_create_account">Create Account</string>
+    <string name="login_first_time">First time here? Enter a username and password, then tap Create Account.</string>
+    <string name="error_empty_fields">Enter both a username and a password.</string>
+    <string name="error_bad_credentials">That username and password do not match an account.</string>
+    <string name="error_username_taken">That username is already taken. Try another one.</string>
+    <string name="error_short_password">Password must be at least 4 characters.</string>
+
+    <!-- event grid screen -->
+    <string name="grid_title">My Events</string>
+    <string name="grid_subtitle">Upcoming events, soonest first</string>
+    <string name="header_event">EVENT</string>
+    <string name="header_date">DATE</string>
+    <string name="header_time">TIME</string>
+    <string name="button_add_event">+  Add Event</string>
+    <string name="button_reminders">Text Reminders</string>
+    <string name="empty_grid">No events yet. Tap Add Event to create your first one.</string>
+    <string name="desc_delete_row">Delete this event</string>
+    <string name="delete_title">Delete Event</string>
+    <string name="delete_message">Remove \"%1$s\" from your events? This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="toast_deleted">Event deleted</string>
+
+    <!-- add event screen -->
+    <string name="add_title">Add Event</string>
+    <string name="add_subtitle">Fill in the details and tap Save</string>
+    <string name="label_event_name">Event Name</string>
+    <string name="hint_event_name">Dentist appointment</string>
+    <string name="label_event_date">Date</string>
+    <string name="hint_event_date">MM/DD/YYYY</string>
+    <string name="label_event_time">Time</string>
+    <string name="hint_event_time">00:00 AM</string>
+    <string name="label_event_details">General Information</string>
+    <string name="hint_event_details">Anything else you want to remember about this event</string>
+    <string name="button_save">Save Event</string>
+    <string name="button_cancel">Cancel</string>
+
+    <!-- same screen relabels itself when the user taps a row to change an event -->
+    <string name="edit_title">Edit Event</string>
+    <string name="edit_subtitle">Change what you need and tap Update</string>
+    <string name="button_update">Update Event</string>
+    <string name="error_no_name">Give the event a name first.</string>
+    <string name="error_no_date_time">Pick both a date and a time.</string>
+    <string name="error_save_failed">Could not save that event. Try again.</string>
+    <string name="toast_saved">Event saved</string>
+    <string name="toast_updated">Event updated</string>
+
+    <!-- sms permission screen -->
+    <string name="sms_title">Text Reminders</string>
+    <string name="sms_subtitle">Get a text on the day of your event</string>
+    <string name="sms_explain">Event Tracker can send you a text message on the day an event is scheduled so you do not have to open the app to remember it. Android requires your permission before the app can send any text messages.</string>
+    <string name="sms_status_unknown">Text reminders are off.</string>
+    <string name="sms_status_granted">Text reminders are on. You will get a message on the day of each event.</string>
+    <string name="sms_status_denied">Permission was denied. The rest of the app still works, you just will not get text reminders.</string>
+    <string name="button_enable_sms">Turn On Text Reminders</string>
+    <string name="button_back_to_events">Back to My Events</string>
+    <string name="sms_optional_note">This is optional. Event Tracker works the same either way.</string>
+    <string name="label_phone_number">Send reminders to</string>
+    <string name="hint_phone_number">5551234567</string>
+    <string name="toast_phone_saved">Reminder number saved</string>
+    <string name="sms_reminder_body">Event Tracker reminder: %1$s is today at %2$s.</string>
+
+    <!-- sample values shown in the layout preview only, real data arrives in Project Three -->
+    <string name="sample_event_one">Team standup meeting</string>
+    <string name="sample_date_one">08/14/2026</string>
+    <string name="sample_time_one">9:00 AM</string>
+</resources>

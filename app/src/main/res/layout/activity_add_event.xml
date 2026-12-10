@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- add event screen, one form the user fills top to bottom then saves -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/grey_background"
+    tools:context=".AddEventActivity">
+
+    <!-- same blue header bar carried over from the grid screen -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        style="@style/AppHeaderBar"
+        android:orientation="vertical"
+        android:paddingTop="44dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/textAddTitle"
+            style="@style/AppHeaderTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/add_title" />
+
+        <TextView
+            android:id="@+id/textAddSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/add_subtitle"
+            android:textColor="@color/blue_pale"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- form scrolls so the fields stay reachable when the keyboard is open -->
+    <ScrollView
+        android:id="@+id/scrollForm"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/headerBar"
+        app:layout_constraintBottom_toTopOf="@id/buttonSaveEvent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- white panel grouping every field that describes the event -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="20dp"
+            android:layout_margin="16dp">
+
+            <!-- what the event is, first field in the focus order -->
+            <TextView
+                android:id="@+id/labelEventName"
+                style="@style/FieldLabel"
+                android:layout_width="match_parent"
+                android:text="@string/label_event_name" />
+
+            <EditText
+                android:id="@+id/editEventName"
+                style="@style/AppInputField"
+                android:layout_width="match_parent"
+                android:hint="@string/hint_event_name"
+                android:inputType="textCapSentences"
+                android:imeOptions="actionNext" />
+
+            <!-- date and time sit side by side since they are one thought to the user -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="18dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/labelEventDate"
+                        style="@style/FieldLabel"
+                        android:layout_width="match_parent"
+                        android:text="@string/label_event_date" />
+
+                    <!-- focusable false because a date picker dialog fills this in, not the keyboard -->
+                    <EditText
+                        android:id="@+id/editEventDate"
+                        style="@style/AppInputField"
+                        android:layout_width="match_parent"
+                        android:hint="@string/hint_event_date"
+                        android:inputType="date"
+                        android:focusable="false"
+                        android:clickable="true" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="8dp">
+
+                    <TextView
+                        android:id="@+id/labelEventTime"
+                        style="@style/FieldLabel"
+                        android:layout_width="match_parent"
+                        android:text="@string/label_event_time" />
+
+                    <!-- same idea as the date field, a time picker dialog fills it in -->
+                    <EditText
+                        android:id="@+id/editEventTime"
+                        style="@style/AppInputField"
+                        android:layout_width="match_parent"
+                        android:hint="@string/hint_event_time"
+                        android:inputType="time"
+                        android:focusable="false"
+                        android:clickable="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- optional notes, last field so it never blocks the required ones -->
+            <TextView
+                android:id="@+id/labelEventDetails"
+                style="@style/FieldLabel"
+                android:layout_width="match_parent"
+                android:layout_marginTop="18dp"
+                android:text="@string/label_event_details" />
+
+            <EditText
+                android:id="@+id/editEventDetails"
+                style="@style/AppInputField"
+                android:layout_width="match_parent"
+                android:minHeight="110dp"
+                android:gravity="top"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:hint="@string/hint_event_details"
+                android:inputType="textMultiLine|textCapSentences"
+                android:lines="4" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- save is the goal of this screen so it gets the filled blue button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonSaveEvent"
+        style="@style/PrimaryButton"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="@string/button_save"
+        app:layout_constraintBottom_toTopOf="@id/buttonCancel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- cancel returns to the grid without saving -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonCancel"
+        style="@style/SecondaryButton"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/button_cancel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

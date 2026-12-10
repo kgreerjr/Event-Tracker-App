@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one row of the event grid, column widths match the headers on activity_event_grid -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_card"
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:layout_marginTop="8dp"
+    android:minHeight="56dp">
+
+    <!-- event name, gets the most room since it is the longest field -->
+    <TextView
+        android:id="@+id/textEventName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="4"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        tools:text="@string/sample_event_one" />
+
+    <!-- date of the event -->
+    <TextView
+        android:id="@+id/textEventDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:textColor="@color/grey_dark"
+        android:textSize="14sp"
+        tools:text="@string/sample_date_one" />
+
+    <!-- time of the event -->
+    <TextView
+        android:id="@+id/textEventTime"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:textColor="@color/grey_dark"
+        android:textSize="14sp"
+        tools:text="@string/sample_time_one" />
+
+    <!-- delete button for this row only, red so it is clearly the destructive action -->
+    <ImageButton
+        android:id="@+id/buttonDeleteRow"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_delete"
+        android:scaleType="centerInside"
+        android:contentDescription="@string/desc_delete_row" />
+
+</LinearLayout>

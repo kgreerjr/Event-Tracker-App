@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- permission the app needs before it can send an event reminder by text -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- app uses the telephony feature, required false so it still installs on a tablet with no radio -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GreerEventTracker">
+
+        <!-- login is the launcher screen, nobody gets to their events without signing in first -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- grid of upcoming events, the home screen after a successful login -->
+        <activity
+            android:name=".EventGridActivity"
+            android:exported="false"
+            android:parentActivityName=".LoginActivity" />
+
+        <!-- form for entering a new event, back returns to the grid -->
+        <activity
+            android:name=".AddEventActivity"
+            android:exported="false"
+            android:parentActivityName=".EventGridActivity" />
+
+        <!-- text reminder settings where the SMS permission is requested -->
+        <activity
+            android:name=".SmsPermissionActivity"
+            android:exported="false"
+            android:parentActivityName=".EventGridActivity" />
+
+    </application>
+
+</manifest>

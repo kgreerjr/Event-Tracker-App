@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- light blue and grey palette used across every screen so the theme stays consistent -->
+<resources>
+    <!-- blues carry the branding, headers, and primary actions -->
+    <color name="blue_light">#FF64B5F6</color>
+    <color name="blue_primary">#FF1E88E5</color>
+    <color name="blue_dark">#FF1565C0</color>
+    <color name="blue_pale">#FFE3F2FD</color>
+
+    <!-- greys handle backgrounds, dividers, and secondary text -->
+    <color name="grey_background">#FFF4F6F8</color>
+    <color name="grey_surface">#FFFFFFFF</color>
+    <color name="grey_divider">#FFCFD8DC</color>
+    <color name="grey_medium">#FF78909C</color>
+    <color name="grey_dark">#FF37474F</color>
+
+    <!-- near black for body text, true black reads too harsh on a phone screen -->
+    <color name="text_primary">#FF212121</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- one red, used only for the delete action so it stands apart from everything else -->
+    <color name="delete_red">#FFC62828</color>
+</resources>
