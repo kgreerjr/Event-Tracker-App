@@ -1,11 +1,16 @@
 //============================================================================
 // Name        : EventFormat.java
 // Author      : Kenneth Greer Jr
+// Date        : 11/14/2026
+// Version     : 2.0
+// Description : Date and time formatting in one place. Version 2.0 moves it
+//               into the util package, switches today() to java.time, and
+//               stops toDisplayTime from crashing on a bad stored value
 //============================================================================
 
-package com.example.greereventtracker;
+package com.example.greereventtracker.util;
 
-import java.util.Calendar;
+import java.time.LocalDate;
 import java.util.Locale;
 
 /**
@@ -50,7 +55,13 @@ public final class EventFormat {
             return storedTime;
         }
 
-        int hour = Integer.parseInt(storedTime.substring(0, 2));
+        // updated - version 1.0 would crash here if the hour wasn't a number
+        int hour;
+        try {
+            hour = Integer.parseInt(storedTime.substring(0, 2));
+        } catch (NumberFormatException e) {
+            return storedTime;
+        }
         String minute = storedTime.substring(3, 5);
 
         // midnight and noon both read as 12 on a clock, everything past noon rolls back
@@ -65,8 +76,6 @@ public final class EventFormat {
 
     // today's date in the stored format, used to decide which events need a reminder
     public static String today() {
-        Calendar calendar = Calendar.getInstance();
-        return toStoredDate(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH));
+        return LocalDate.now().toString(); // LocalDate's toString is already yyyy-MM-dd
     }
 }

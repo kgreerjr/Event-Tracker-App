@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/grey_background"
-    tools:context=".SmsPermissionActivity">
+    tools:context=".ui.sms.SmsPermissionActivity">
 
     <!-- same blue header bar as the rest of the app -->
     <LinearLayout
@@ -93,6 +93,7 @@
 
         <EditText
             android:id="@+id/editPhoneNumber"
+            android:maxLength="20"
             style="@style/AppInputField"
             android:layout_width="match_parent"
             android:hint="@string/hint_phone_number"

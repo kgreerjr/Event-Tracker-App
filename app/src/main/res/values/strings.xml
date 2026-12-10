@@ -10,11 +10,17 @@
     <string name="hint_password">Enter your password</string>
     <string name="button_sign_in">Sign In</string>
     <string name="button_create_account">Create Account</string>
-    <string name="login_first_time">First time here? Enter a username and password, then tap Create Account.</string>
+    <string name="login_first_time">First time here? Pick a username and a password of at least 15 characters (a short phrase works great), then tap Create Account.</string>
     <string name="error_empty_fields">Enter both a username and a password.</string>
     <string name="error_bad_credentials">That username and password do not match an account.</string>
     <string name="error_username_taken">That username is already taken. Try another one.</string>
-    <string name="error_short_password">Password must be at least 4 characters.</string>
+    <!-- added in version 2.0 for input validation and account lockout -->
+    <string name="error_username_length">Username must be %1$d to %2$d characters.</string>
+    <string name="error_username_characters">Username can only use letters, numbers, periods, underscores, and hyphens.</string>
+    <string name="error_password_length">Password must be %1$d to %2$d characters.</string>
+    <string name="error_password_matches_username">Password can\'t be the same as your username.</string>
+    <string name="error_account_locked">Too many attempts. Try again in %1$d min.</string>
+    <string name="error_sign_in_unavailable">Sign in isn\'t available right now. Try again.</string>
 
     <!-- event grid screen -->
     <string name="grid_title">My Events</string>
@@ -30,6 +36,9 @@
     <string name="delete_message">Remove \"%1$s\" from your events? This cannot be undone.</string>
     <string name="delete_confirm">Delete</string>
     <string name="toast_deleted">Event deleted</string>
+    <string name="error_delete_failed">Could not delete that event. Try again.</string>
+    <string name="error_load_failed">Could not load your events. Try again.</string>
+    <string name="error_reminder_failed">Some text reminders could not be sent (%1$d). They will try again next time.</string>
 
     <!-- add event screen -->
     <string name="add_title">Add Event</string>
@@ -51,6 +60,8 @@
     <string name="button_update">Update Event</string>
     <string name="error_no_name">Give the event a name first.</string>
     <string name="error_no_date_time">Pick both a date and a time.</string>
+    <string name="error_name_length">Event name must be %1$d characters or fewer.</string>
+    <string name="error_details_length">General information must be %1$d characters or fewer.</string>
     <string name="error_save_failed">Could not save that event. Try again.</string>
     <string name="toast_saved">Event saved</string>
     <string name="toast_updated">Event updated</string>
@@ -68,6 +79,7 @@
     <string name="label_phone_number">Send reminders to</string>
     <string name="hint_phone_number">5551234567</string>
     <string name="toast_phone_saved">Reminder number saved</string>
+    <string name="error_phone_invalid">Enter a 10 to 15 digit phone number, or leave it blank.</string>
     <string name="sms_reminder_body">Event Tracker reminder: %1$s is today at %2$s.</string>
 
     <!-- sample values shown in the layout preview only, real data arrives in Project Three -->

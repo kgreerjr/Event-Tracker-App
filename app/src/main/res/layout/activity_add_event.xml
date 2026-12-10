@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/grey_background"
-    tools:context=".AddEventActivity">
+    tools:context=".ui.addevent.AddEventActivity">
 
     <!-- same blue header bar carried over from the grid screen -->
     <LinearLayout
@@ -64,6 +64,7 @@
 
             <EditText
                 android:id="@+id/editEventName"
+                android:maxLength="50"
                 style="@style/AppInputField"
                 android:layout_width="match_parent"
                 android:hint="@string/hint_event_name"
@@ -136,6 +137,7 @@
 
             <EditText
                 android:id="@+id/editEventDetails"
+                android:maxLength="500"
                 style="@style/AppInputField"
                 android:layout_width="match_parent"
                 android:minHeight="110dp"

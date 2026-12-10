@@ -1,9 +1,15 @@
 //============================================================================
 // Name        : EventAdapter.java
 // Author      : Kenneth Greer Jr
+// Date        : 11/14/2026
+// Version     : 2.0
+// Description : Feeds the events into the grid. Version 2.0 switches to a
+//               ListAdapter, which compares the old and new lists on its own
+//               and only redraws rows that changed, instead of redrawing the
+//               whole grid with notifyDataSetChanged after every save or delete
 //============================================================================
 
-package com.example.greereventtracker;
+package com.example.greereventtracker.ui.events;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,16 +18,19 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.List;
+import com.example.greereventtracker.R;
+import com.example.greereventtracker.data.Event;
+import com.example.greereventtracker.util.EventFormat;
 
 /**
- * Feeds the list of events into the grid on the home screen
  * Each row shows the name, date, and time, tapping the row edits the event
  * and tapping the trash can deletes it
  */
-public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
+public class EventAdapter extends ListAdapter<Event, EventAdapter.EventViewHolder> {
 
     /**
      * How a row hands a tap back to the activity that owns the grid
@@ -32,12 +41,24 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         void onDeleteEvent(Event event);
     }
 
+    // same id means same row, equals decides whether that row's text needs redrawing
+    private static final DiffUtil.ItemCallback<Event> DIFF = new DiffUtil.ItemCallback<Event>() {
+        @Override
+        public boolean areItemsTheSame(@NonNull Event oldEvent, @NonNull Event newEvent) {
+            return oldEvent.getId() == newEvent.getId();
+        }
+
+        @Override
+        public boolean areContentsTheSame(@NonNull Event oldEvent, @NonNull Event newEvent) {
+            return oldEvent.equals(newEvent);
+        }
+    };
+
     // instance variables
-    private final List<Event> events;
     private final OnEventActionListener listener;
 
-    public EventAdapter(List<Event> events, OnEventActionListener listener) {
-        this.events = events;
+    public EventAdapter(OnEventActionListener listener) {
+        super(DIFF);
         this.listener = listener;
     }
 
@@ -53,7 +74,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     // drop one event's values into the row that just scrolled into view
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
-        Event event = events.get(position);
+        Event event = getItem(position);
 
         holder.textEventName.setText(event.getName());
 
@@ -66,11 +87,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
         // the trash can is the only thing that deletes, and the activity confirms first
         holder.buttonDeleteRow.setOnClickListener(view -> listener.onDeleteEvent(event));
-    }
-
-    @Override
-    public int getItemCount() {
-        return events.size();
     }
 
     /**
