@@ -1,24 +1,32 @@
 //============================================================================
 // Name        : SmsHelper.java
 // Author      : Kenneth Greer Jr
+// Date        : 11/14/2026
+// Version     : 2.0
+// Description : Everything the app does with text messages. Version 1.0
+//               swallowed every send failure without a trace. Now a failure
+//               is logged (without the phone number or message, so no personal
+//               data ends up in logcat) and reported back to the caller
 //============================================================================
 
-package com.example.greereventtracker;
+package com.example.greereventtracker.util;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.telephony.SmsManager;
+import android.util.Log;
 
 import androidx.core.content.ContextCompat;
 
 /**
- * Everything the app does with text messages runs through here
- * Nothing in this class ever throws its way up to a screen, if the user denied
- * permission or never saved a number the send just quietly reports false
+ * Sends reminder texts and checks the SEND_SMS permission
+ * Nothing in this class ever throws its way up to a screen
  */
 public final class SmsHelper {
+
+    private static final String TAG = "SmsHelper";
 
     private SmsHelper() {
     }
@@ -52,12 +60,17 @@ public final class SmsHelper {
 
         try {
             SmsManager smsManager = context.getSystemService(SmsManager.class);
+            if (smsManager == null) {
+                Log.w(TAG, "No SmsManager on this device, reminder not sent");
+                return false;
+            }
             smsManager.sendTextMessage(phoneNumber, null, message, null, null);
             return true;
 
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
 
-            // a tablet with no radio or a bad number lands here, swallow it and move on
+            // a tablet with no radio or a bad number lands here, log the type only and move on
+            Log.w(TAG, "Reminder send failed: " + e.getClass().getSimpleName());
             return false;
         }
     }

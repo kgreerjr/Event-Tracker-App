@@ -1,9 +1,14 @@
 //============================================================================
 // Name        : SmsPermissionActivity.java
 // Author      : Kenneth Greer Jr
+// Date        : 11/14/2026
+// Version     : 2.0
+// Description : Screen that asks for permission to send text reminders. In
+//               version 2.0 the database work moved to SmsViewModel, and the
+//               phone number is validated before it's saved
 //============================================================================
 
-package com.example.greereventtracker;
+package com.example.greereventtracker.ui.sms;
 
 import android.Manifest;
 import android.content.Intent;
@@ -14,20 +19,23 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.greereventtracker.R;
+import com.example.greereventtracker.ui.SignedInActivity;
+import com.example.greereventtracker.ui.UiMessage;
+import com.example.greereventtracker.ui.events.EventGridActivity;
+import com.example.greereventtracker.util.SmsHelper;
 
 import com.google.android.material.button.MaterialButton;
 
 /**
- * Screen that asks the user for permission to send text message reminders
  * Saying no is a real option here, the app just turns the reminders off and
  * everything else keeps working the way it always did
  */
-public class SmsPermissionActivity extends AppCompatActivity {
+public class SmsPermissionActivity extends SignedInActivity {
 
     // instance variables
-    private DatabaseHelper database;
-    private String username;
+    private SmsViewModel viewModel;
     private TextView textSmsStatus; // line that tells the user where the permission stands
     private EditText editPhoneNumber; // where the reminders get sent
     private MaterialButton buttonEnableSms;
@@ -47,22 +55,18 @@ public class SmsPermissionActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!ensureSignedIn()) {
+            return;
+        }
         setContentView(R.layout.activity_sms_permission);
 
-        database = new DatabaseHelper(this);
-        username = getIntent().getStringExtra(LoginActivity.EXTRA_USERNAME);
+        viewModel = getViewModel(SmsViewModel.class);
 
         // grab the views we need to read from and write to
         textSmsStatus = findViewById(R.id.textSmsStatus);
         editPhoneNumber = findViewById(R.id.editPhoneNumber);
         buttonEnableSms = findViewById(R.id.buttonEnableSms);
         MaterialButton buttonBackToEvents = findViewById(R.id.buttonBackToEvents);
-
-        // remember this screen was shown so a returning user goes straight to their events
-        database.markSmsPrompted(username);
-
-        // show whatever number the user saved last time
-        editPhoneNumber.setText(database.getPhoneNumber(username));
 
         // check whether we already have SEND_SMS before doing anything else
         if (SmsHelper.hasSmsPermission(this)) {
@@ -83,31 +87,45 @@ public class SmsPermissionActivity extends AppCompatActivity {
         });
 
         // save the number then head to the grid, whichever way the permission went
-        buttonBackToEvents.setOnClickListener(view -> {
-            savePhoneNumber();
-            openEventGrid();
-        });
+        buttonBackToEvents.setOnClickListener(view -> viewModel.savePhoneNumber(
+                editPhoneNumber.getText().toString(), SmsHelper.hasSmsPermission(this)));
+
+        observeViewModel();
+        viewModel.start();
     }
 
-    /**
-     * Stores the number the user typed so reminders know where to go
-     */
-    private void savePhoneNumber() {
-        String phone = editPhoneNumber.getText().toString().trim();
-        database.savePhoneNumber(username, phone);
+    private void observeViewModel() {
 
-        // only worth telling them about if reminders are actually on
-        if (SmsHelper.hasSmsPermission(this) && !phone.isEmpty()) {
-            Toast.makeText(this, R.string.toast_phone_saved, Toast.LENGTH_SHORT).show();
-        }
+        // show whatever number the user saved last time
+        viewModel.getSavedPhone().observe(this, event -> {
+            String phone = event == null ? null : event.take();
+            if (phone != null) {
+                editPhoneNumber.setText(phone);
+            }
+        });
+
+        viewModel.getToast().observe(this, event -> {
+            UiMessage message = event == null ? null : event.take();
+            if (message != null) {
+                Toast.makeText(this, message.resolve(this), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        viewModel.getSaved().observe(this, event -> {
+            if (event != null && Boolean.TRUE.equals(event.take())) {
+                openEventGrid();
+            }
+        });
     }
 
     /**
      * Moves on to the grid, which is where this screen always leads
      */
     private void openEventGrid() {
+
+        // reuse the grid if it's already open underneath instead of stacking a second copy
         Intent intent = new Intent(this, EventGridActivity.class);
-        intent.putExtra(LoginActivity.EXTRA_USERNAME, username);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
         finish();
     }

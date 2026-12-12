@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/grey_background"
-    tools:context=".LoginActivity">
+    tools:context=".ui.login.LoginActivity">
 
     <!-- blue header bar, same bar sits at the top of every screen in the app -->
     <LinearLayout
@@ -65,6 +65,7 @@
 
         <EditText
             android:id="@+id/editUsername"
+            android:maxLength="30"
             style="@style/AppInputField"
             android:layout_width="match_parent"
             android:hint="@string/hint_username"
@@ -84,6 +85,7 @@
         <!-- inputType textPassword converts whatever is typed into dots -->
         <EditText
             android:id="@+id/editPassword"
+            android:maxLength="64"
             style="@style/AppInputField"
             android:layout_width="match_parent"
             android:hint="@string/hint_password"

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/grey_background"
-    tools:context=".EventGridActivity">
+    tools:context=".ui.events.EventGridActivity">
 
     <!-- same blue header bar as the other screens, holds the title and the reminders shortcut -->
     <androidx.constraintlayout.widget.ConstraintLayout

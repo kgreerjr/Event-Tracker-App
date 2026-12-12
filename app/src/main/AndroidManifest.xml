@@ -10,8 +10,12 @@
         android:name="android.hardware.telephony"
         android:required="false" />
 
+    <!-- updated in version 2.0 - allowBackup off so the database with the password hashes
+         can't be pulled off the phone through adb backup, and EventTrackerApp builds the
+         shared database, session, and repositories once at startup -->
     <application
-        android:allowBackup="true"
+        android:name=".EventTrackerApp"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -22,7 +26,7 @@
 
         <!-- login is the launcher screen, nobody gets to their events without signing in first -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.login.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -32,21 +36,21 @@
 
         <!-- grid of upcoming events, the home screen after a successful login -->
         <activity
-            android:name=".EventGridActivity"
+            android:name=".ui.events.EventGridActivity"
             android:exported="false"
-            android:parentActivityName=".LoginActivity" />
+            android:parentActivityName=".ui.login.LoginActivity" />
 
         <!-- form for entering a new event, back returns to the grid -->
         <activity
-            android:name=".AddEventActivity"
+            android:name=".ui.addevent.AddEventActivity"
             android:exported="false"
-            android:parentActivityName=".EventGridActivity" />
+            android:parentActivityName=".ui.events.EventGridActivity" />
 
         <!-- text reminder settings where the SMS permission is requested -->
         <activity
-            android:name=".SmsPermissionActivity"
+            android:name=".ui.sms.SmsPermissionActivity"
             android:exported="false"
-            android:parentActivityName=".EventGridActivity" />
+            android:parentActivityName=".ui.events.EventGridActivity" />
 
     </application>
 
